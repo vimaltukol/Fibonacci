@@ -1,11 +1,34 @@
-def fibonacci_sum(n):
-    fib_series = [0, 1]
-    while len(fib_series) < n:
-        fib_series.append(fib_series[-1] + fib_series[-2])
-    fib_sum = sum(fib_series[:n])
-    return fib_series[:n], fib_sum
+# Program to calculate the sum of first n Fibonacci numbers
 
-n = int(input("Enter the number of terms in the Fibonacci series: "))
-fib_series, fib_sum = fibonacci_sum(n)
-print("Fibonacci Series:", fib_series)
-print("Sum of Fibonacci Series:",fib_sum)
+def fibonacci_sum(n):
+    a, b = 0, 1
+    total = 0
+
+    for _ in range(n):
+        total += a
+        a, b = b, a + b
+
+    return total
+
+
+if __name__ == "__main__":
+    import sys
+    print("=== Fibonacci Sum Calculator ===")
+
+    try:
+        # If user gives input through command line
+        if len(sys.argv) == 2:
+            n = int(sys.argv[1])
+
+        else:
+            # Take user input
+            n = int(input("Enter how many Fibonacci numbers: "))
+
+        print("=== Program Parameters ===")
+        print(f"Number of terms: {n}")
+
+        result = fibonacci_sum(n)
+        print(f"\nSum of first {n} Fibonacci numbers = {result}")
+
+    except ValueError:
+        print("Invalid input. Please enter a validinteger.")
